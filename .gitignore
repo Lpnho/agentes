@@ -1,0 +1,3 @@
+# Backups de memória do ai-memory (dados pessoais): nunca versionar
+*.tar.gz
+*.bak-*
