@@ -1,0 +1,5 @@
+# Skills de terceiros reinstaladas pelo install.ps1 (formato: <repo-github> <skill> [<skill> ...]).
+# Só instala as que ainda não existem em ~/.agents/skills; para atualizar: npx skills update -g
+blader/humanizer humanizer
+mattpocock/skills grilling grill-me
+vercel-labs/skills find-skills
