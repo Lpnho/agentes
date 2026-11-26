@@ -27,8 +27,8 @@ Sempre que gerar, refatorar ou sugerir código, siga rigorosamente as seguintes 
 
 ## 6. Consistência de Código (Uma Forma Única por Problema)
 - **Um Padrão por Tarefa:** Dentro de um projeto, cada tipo de problema recorrente tem **uma** solução idiomática: formatação de texto, emissão de log/saída, tratamento de erro, alocação de recursos, nomenclatura, conversões. Não misture estilos equivalentes (ex.: em C++, `std::format` aqui, concatenação com `+=` ali e vários `std::print` acolá; em C#, `string.Format`, interpolação e `StringBuilder` para a mesma finalidade).
-- **Siga o Que Já Existe:** Antes de escrever código novo, verifique como o projeto já resolve aquele problema e reutilize o mesmo helper/padrão. Se o padrão existente for ruim, proponha a troca e migre **todos** os pontos afetados, nunca deixando dois jeitos convivendo.
-- **Registre a Convenção:** Ao introduzir ou mudar um padrão, aplique-o retroativamente ao código já tocado e documente-o na seção de convenções do projeto (README/AGENTS.md/CLAUDE.md), para que ele valha nas próximas alterações.
+- **Siga o Que Já Existe:** Antes de escrever código novo, verifique como o projeto já resolve aquele problema e reutilize o mesmo helper/padrão. Se o padrão existente for ruim, proponha a troca ao dev.
+- **Registre a Convenção:** Ao introduzir ou mudar um padrão, documente-o na seção de convenções do projeto (README/AGENTS.md/CLAUDE.md), para que ele valha nas próximas alterações.
 
 ## 7. Minimização de Chamadas de Sistema e I/O em Lote
 - **Princípio:** Chamadas de sistema e transições de fronteira (escrita/leitura em console, arquivo ou socket, submissão de trabalho à GPU, alocação no SO, round-trips de rede/banco, IPC) são o custo dominante; trabalho em memória é barato. Faça o máximo de processamento em memória e cruze a fronteira o mínimo de vezes possível.
