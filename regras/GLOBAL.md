@@ -8,9 +8,12 @@ Sempre que gerar, refatorar ou sugerir código, siga rigorosamente as seguintes 
 - **Validação Antecipada:** Valide argumentos, pré-condições, estado atual, tokens de cancelamento e falhas no topo de cada função/método e retorne imediatamente.
 - **Evite Aninhamento Profundo:** Não envolva o corpo principal do método em blocos `if/else` aninhados (evite o padrão em pirâmide/seta). O fluxo principal ("happy path") deve permanecer alinhado à esquerda na base da função.
 
-## 2. Result Pattern sobre Exceções (Falhas de Domínio / Hardware)
-- **Result Pattern para Falhas Previsíveis:** Para falhas de negócio, hardware, validação, desconexão ou cancelamento, utilize o padrão Result (ex.: `FluentResults` / `Result<T>` em C#, ou tipos `Result`/tuplas de erro em Python/TS) em vez de lançar exceções.
-- **Exceções Apenas para Bugs:** Reserve `throw` / exceções exclusivamente para bugs de programação não recuperáveis (ex.: `ArgumentNullException`) ou falhas críticas de infraestrutura.
+## 2. Result Pattern × Exceções
+- **Critério:** pergunte "quem pode agir sobre esta falha?". Se for o usuário (ou o chamador, de forma prevista), é **Result**; se for o dev/operador, é **exceção**.
+- **Result para Falhas Tratáveis:** parâmetro faltando, validação, não encontrado, regra de negócio, falha de hardware/dispositivo que o usuário resolve. Use o padrão Result (ex.: `FluentResults` / `Result<T>` em C#, ou tipos `Result`/tuplas de erro em Python/TS): ele carrega o valor ou os motivos, que viram o log mostrado ao usuário. Mensagem simples + metadados; tipo de erro próprio só quando alguém precisa reagir àquele tipo. Um Result nunca é ignorado.
+- **Exceção para Infraestrutura e Bugs:** banco/conexão fora, configuração inválida na inicialização, uso errado da plataforma e bugs de programação. Não capture para converter em Result camada a camada: capture só onde dá para agir ou acrescentar contexto; o resto sobe até um tratador único na fronteira, que loga **uma vez** (log da aplicação/console).
+- **A Fronteira Decide:** a mesma falha pode mudar de lado conforme a camada (sem rede é exceção no servidor e Result no app cliente, convertida uma única vez no service de fronteira).
+- **Cancelamento Usa o Mecanismo da Linguagem:** em .NET, `OperationCanceledException` sobe sem conversão; só a fronteira decide (UI ignora em silêncio; API responde 499 e loga em nível informativo).
 
 ## 3. Async/Await e Padrões Baseados em Tasks (Sem Callback Hell)
 - **APIs Modernas Assíncronas:** Evite callbacks aninhados. Ao interagir com APIs baseadas em eventos ou listeners legados (como callbacks de sistema/hardware), encapsule-os em pontes baseadas em Tasks (ex.: `TaskCompletionSource`).
